@@ -1,0 +1,36 @@
+# Portainer 用的编排示例（公开版）：只引用已构建好的镜像，不做 build。
+# 镜像更新流程：在服务器上构建镜像，再在 Portainer 里 Update the stack。
+
+name: lab-sim
+
+x-web: &web
+  image: lab-sim-web:demo
+  pull_policy: never
+  restart: unless-stopped
+  networks: [labnet]
+  mem_limit: 160m
+  cpus: 0.4
+  logging:
+    driver: json-file
+    options: { max-size: "5m", max-file: "1" }
+
+services:
+  portal:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    networks: [labnet]
+    ports:
+      - "${PORTAL_PORT:-8080}:80"
+    volumes:
+      - ./portal/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./portal/index.html:/usr/share/nginx/portal/index.html:ro
+    mem_limit: 48m
+
+  web01:
+    <<: *web
+    environment:
+      XB_SITE: demo01
+
+networks:
+  labnet:
+    driver: bridge

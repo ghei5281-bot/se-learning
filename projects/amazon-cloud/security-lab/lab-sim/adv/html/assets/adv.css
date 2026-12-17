@@ -1,0 +1,63 @@
+/* 会员系统 v0.9 · 后台皮肤 */
+:root{
+  --green:#2D5A27; --green-l:#8FBF7A; --ink:#24301f; --mut:#7c8a74;
+  --bg:#f5f7f2; --card:#fff; --line:#e3e8dd; --warn:#b3541e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.shell{display:flex;min-height:100vh}
+.side{width:208px;background:#1d2619;color:#cfdcc6;padding:22px 0;flex:0 0 208px}
+.side .logo{display:flex;align-items:center;gap:9px;padding:0 20px 18px;font-weight:600;color:#fff}
+.side .logo i{width:22px;height:22px;border-radius:6px;background:var(--green-l);display:block}
+.side .ver{font-size:11px;color:#8a9c80;padding:0 20px 16px;letter-spacing:.5px}
+.side nav a{display:block;padding:10px 20px;color:#cfdcc6;font-size:14px;border-left:3px solid transparent}
+.side nav a:hover{background:#26301f;text-decoration:none}
+.side nav a.on{background:#26301f;border-left-color:var(--green-l);color:#fff}
+
+.main{flex:1;min-width:0}
+.top{height:56px;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:13px;color:var(--mut)}
+.top b{color:var(--ink);font-weight:600;font-size:14px}
+.body{padding:24px}
+
+.h1{font-size:21px;margin:0 0 4px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.stat .k{font-size:12px;color:var(--mut)}
+.stat .v{font-size:24px;font-weight:600;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #eef1ea}
+th{background:#fafbf8;color:var(--mut);font-weight:600;font-size:12.5px}
+tr:last-child td{border-bottom:0}
+input[type=text],input[type=password],input[type=email],textarea,select{
+  width:100%;padding:9px 12px;border:1px solid #d3dbcb;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:96px;resize:vertical}
+.btn{display:inline-block;padding:9px 20px;border:0;border-radius:8px;background:var(--green);
+  color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{background:#244a1f}
+.btn.g{background:#fff;color:var(--green);border:1px solid #d3dbcb}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.row>div{flex:1 1 220px}
+.tip{font-size:13px;color:var(--mut);margin-top:8px}
+.msg{padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:14px}
+.msg.ok{background:#eef7e8;color:#2b5a22;border:1px solid #d3e8c5}
+.msg.err{background:#fdeeee;color:#8c2b2b;border:1px solid #f2d2d2}
+.code{font-family:ui-monospace,Consolas,monospace;background:#1d2619;color:#c8e6b0;
+  padding:10px 12px;border-radius:8px;font-size:13px;overflow:auto;white-space:pre-wrap}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;background:#eef1ea;color:#5f6d57}
+.badge.ok{background:#e2f1d8;color:#2b5a22}
+@media(max-width:760px){
+  .shell{display:block}
+  .side{width:auto;flex:none;padding:14px 0}
+  .side nav{display:flex;overflow:auto}
+  .side nav a{border-left:0;border-bottom:3px solid transparent;white-space:nowrap}
+  .side nav a.on{border-left:0;border-bottom-color:var(--green-l)}
+  .body{padding:16px}
+}

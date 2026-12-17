@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>霞拔农场 · 教学渗透靶场</title>
+<style>
+  :root { --g:#2D5A27; --l:#8FBF7A; --bg:#12160f; --card:#1b2117; --line:#2c3526; --tx:#dfe7d8; --mut:#8d9a84; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: .5px; }
+  h1 em { color: var(--l); font-style: normal; }
+  .sub { color: var(--mut); font-size: 14px; margin-bottom: 32px; line-height: 1.8; }
+  h2 { font-size: 16px; margin: 36px 0 14px; color: var(--l); font-weight: 600; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  a.g { display: block; padding: 18px 16px; background: var(--card); border: 1px solid var(--line);
+        border-radius: 12px; color: var(--tx); text-decoration: none; transition: .18s; }
+  a.g:hover { border-color: var(--l); transform: translateY(-2px); }
+  a.g b { display: block; font-size: 17px; margin-bottom: 4px; }
+  a.g span { font-size: 12px; color: var(--mut); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 500; font-size: 13px; }
+  .tk { font-family: ui-monospace, Consolas, monospace; color: var(--l); }
+  .note { background: #1a2316; border-left: 3px solid var(--g); padding: 14px 16px; border-radius: 6px;
+          font-size: 13.5px; line-height: 1.9; color: #c6d3bd; margin: 18px 0; }
+  .warn { border-left-color: #b3541e; background:#241a12; color:#e8cfbd; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>霞拔农场 · <em>教学渗透靶场</em></h1>
+  <p class="sub">
+    这是一个「仿真农场官网」，不是漏洞练习册。<br>
+    所有漏洞都藏在正常业务功能里：产品搜索、留言板、订单查询、后台上传。<br>
+    没有提示页面，自己对着看，哪里有味道就捅哪里。
+  </p>
+
+  <h2>选择本组入口</h2>
+  <div class="grid">
+    <a class="g" href="#"><b>第 1 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 2 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 3 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 4 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 5 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 6 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 7 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 8 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 9 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 10 组</b><span>教学环境入口</span></a>
+  </div>
+
+  <h2>关卡地图（不给答案，只给方向）</h2>
+  <table>
+    <tr><th>#</th><th>方向</th><th>分值</th></tr>
+    <tr><td>1</td><td>信息收集：站点里有没有不该公开的东西</td><td>5</td></tr>
+    <tr><td>2</td><td>后台入口的密码</td><td>10</td></tr>
+    <tr><td>3</td><td>登录框</td><td>10</td></tr>
+    <tr><td>4</td><td>产品搜索</td><td>15</td></tr>
+    <tr><td>5</td><td>你搜的词又回来了</td><td>5</td></tr>
+    <tr><td>6</td><td>留言板 + 后台审核</td><td>20</td></tr>
+    <tr><td>7</td><td>后台上传</td><td>20</td></tr>
+    <tr><td>8</td><td>后台的小工具</td><td>15</td></tr>
+    <tr><td>9</td><td>资料下载</td><td>10</td></tr>
+    <tr><td>10</td><td>订单号</td><td>10</td></tr>
+    <tr><td>11</td><td>远程抓图</td><td>15</td></tr>
+    <tr><td>12</td><td>开发留下的东西</td><td>10</td></tr>
+  </table>
+
+  <div class="note">
+    <b>玩法</b><br>
+    每完成一个练习会得到一个提交凭证，在站点内的提交页计分，并解锁一段项目手记。
+  </div>
+
+  <div class="note warn">
+    <b>规则</b><br>
+    · 只打本组入口，不要去动其他组的站点（大家的容器是独立的，坏了得重置）<br>
+    · 不要删除数据或修改他人环境，重置会影响同组同学<br>
+    · 打不通的时候先想：这个功能后端是怎么写的？再动手
+  </div>
+
+</div>
+</body>
+</html>

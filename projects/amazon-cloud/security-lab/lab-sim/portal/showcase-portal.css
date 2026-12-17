@@ -1,0 +1,58 @@
+/* showcase-portal.css — 门户页展示层，压在 portal/index.html 内嵌样式后面。
+   深色、克制、等宽字体点缀。不想用了删掉 link 即可。 */
+
+:root{
+  --p-bg:#0d120c;
+  --p-panel:#151d13;
+  --p-line:rgba(168,214,143,.16);
+  --p-leaf:#a8d68f;
+  --p-mono:ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+}
+
+body{background:
+  radial-gradient(900px 480px at 85% -10%,rgba(60,114,52,.28),transparent 60%),
+  radial-gradient(700px 420px at -10% 30%,rgba(60,114,52,.14),transparent 60%),
+  var(--p-bg)}
+.wrap{max-width:1120px;padding:72px 24px 96px}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.015em;line-height:1.15;margin-bottom:14px}
+.sub{font-size:15.5px;line-height:1.95;max-width:42em;margin-bottom:44px}
+h2{font-family:var(--p-mono);font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--p-leaf);margin:52px 0 18px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:var(--p-line)}
+
+.grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+a.g{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--p-panel);
+  border:1px solid var(--p-line);border-radius:16px;padding:22px 20px;min-height:104px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:transform .35s cubic-bezier(.22,.61,.21,1),border-color .35s,box-shadow .35s}
+a.g:hover{transform:translateY(-5px);border-color:rgba(168,214,143,.55);
+  box-shadow:0 24px 44px -22px rgba(0,0,0,.75)}
+a.g b{font-size:19px;letter-spacing:.01em}
+a.g span{font-family:var(--p-mono);font-size:12px;color:var(--p-leaf);opacity:.85}
+a.g:focus-visible{outline:2px solid var(--p-leaf);outline-offset:3px}
+
+table{border:1px solid var(--p-line);border-radius:16px;border-collapse:separate;border-spacing:0;
+  overflow:hidden;background:rgba(255,255,255,.015)}
+th{font-family:var(--p-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  padding:14px 16px;background:rgba(168,214,143,.05)}
+td{padding:13px 16px}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:rgba(168,214,143,.05)}
+td:first-child{font-family:var(--p-mono);color:var(--p-leaf);width:52px}
+td:last-child{font-family:var(--p-mono);text-align:right;width:76px}
+
+.note{border:1px solid var(--p-line);border-left:3px solid #3c7234;border-radius:14px;
+  padding:20px 22px;line-height:1.95}
+.warn{border-left-color:#c46a2b}
+.tk{font-family:var(--p-mono);background:rgba(168,214,143,.1);padding:2px 8px;border-radius:6px}
+
+@media (max-width:640px){
+  .wrap{padding:44px 18px 72px}
+  .grid{grid-template-columns:1fr 1fr}
+  a.g{min-height:92px;padding:18px}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  a.g{transition:none}
+  a.g:hover{transform:none}
+}

@@ -1,0 +1,63 @@
+/* showcase-lab.css — 靶场站内页的展示层，压在 lab.css 后面。
+   仿真官网还是那个官网，只是把质感往上提一档；漏洞点一个没动。 */
+
+:root{
+  --lab-ink:#18251a;
+  --lab-mono:ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+  --lab-radius:16px;
+  --lab-shadow:0 1px 2px rgba(24,37,26,.05),0 14px 34px -16px rgba(24,37,26,.22);
+}
+
+.lab-main{padding:44px 0 84px}
+.lab-h1{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.01em;line-height:1.2;color:var(--lab-ink);margin:26px 0 10px}
+.lab-sub{font-size:15px;line-height:1.85;max-width:44em}
+
+/* 顶部提示条：等宽数字 + 细边框，像内部系统 */
+.lab-bar{background:#16211a;border-bottom:1px solid #26382a;color:#b9cbb2;
+  padding:10px 18px;font-size:13px;letter-spacing:.02em}
+.lab-bar b{color:#a8d68f;font-family:var(--lab-mono);font-weight:600}
+.lab-bar a{color:#a8d68f;text-underline-offset:3px}
+
+.lab-card{border-radius:var(--lab-radius);box-shadow:var(--lab-shadow);
+  border-color:rgba(24,37,26,.08);padding:26px}
+.lab-item{border-radius:var(--lab-radius);box-shadow:var(--lab-shadow);
+  border-color:rgba(24,37,26,.08);transition:transform .35s cubic-bezier(.22,.61,.21,1),box-shadow .35s}
+.lab-item:hover{transform:translateY(-5px);box-shadow:0 24px 44px -20px rgba(24,37,26,.32)}
+.lab-item img{aspect-ratio:16/10;height:auto}
+.lab-item .bd{padding:16px 18px 20px}
+.lab-item h3{font-size:16px}
+.lab-item .price{font-family:var(--lab-mono);letter-spacing:-.02em}
+
+.lab-table th{letter-spacing:.08em;text-transform:uppercase;font-size:11.5px}
+.lab-table td,.lab-table th{padding:12px}
+.lab-table tbody tr{transition:background .2s}
+.lab-table tbody tr:hover{background:#f4f8f1}
+
+.lab-input,.lab-textarea,.lab-select{border-radius:11px;min-height:48px;padding:11px 14px;
+  transition:border-color .25s,box-shadow .25s}
+.lab-input:focus,.lab-textarea:focus,.lab-select:focus{
+  border-color:#3c7234;box-shadow:0 0 0 4px rgba(60,114,52,.14);outline:0}
+.lab-btn{border-radius:999px;min-height:48px;padding:12px 28px;
+  transition:transform .25s,background .25s,box-shadow .25s}
+.lab-btn:hover{box-shadow:0 14px 26px -14px rgba(45,90,39,.7);transform:translateY(-1px)}
+.lab-btn:active{transform:scale(.985)}
+:focus-visible{outline:2px solid #3c7234;outline-offset:3px}
+
+.lab-token{border-radius:9px;padding:8px 14px;background:#16211a;color:#a8d68f;
+  box-shadow:inset 0 0 0 1px rgba(168,214,143,.25)}
+.lab-msg{border-radius:12px;padding:13px 16px}
+.lab-progress i{width:34px;height:34px;border-radius:10px;font-family:var(--lab-mono);font-size:12.5px}
+.lab-progress i.on{box-shadow:0 8px 18px -8px rgba(45,90,39,.8)}
+.lab-log{border-left-width:2px;padding-left:20px}
+.lab-log .meta{font-family:var(--lab-mono);letter-spacing:.04em}
+
+@media (max-width:640px){
+  .lab-main{padding:26px 0 60px}
+  .lab-card{padding:18px}
+  .lab-btn{width:100%}
+  .lab-progress i{width:30px;height:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lab-item,.lab-btn{transition:none}
+  .lab-item:hover,.lab-btn:hover{transform:none}
+}

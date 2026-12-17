@@ -1,0 +1,68 @@
+/* 站内页样式 */
+.lab-main { padding: 28px 0 60px; min-height: 52vh; }
+.lab-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: #f2f6ef; border-bottom: 1px solid #dbe6d3;
+  padding: 8px 16px; font-size: 13px; color: #4a5c43;
+}
+.lab-bar b { color: var(--green, #2D5A27); }
+.lab-bar a { color: var(--green, #2D5A27); text-decoration: underline; }
+.lab-h1 { font-size: 26px; margin: 18px 0 6px; color: #24301f; }
+.lab-sub { color: #6b7a63; font-size: 14px; margin-bottom: 22px; }
+.lab-card {
+  background: #fff; border: 1px solid #e6ebe1; border-radius: 12px;
+  padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(45,90,39,.04);
+}
+.lab-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.lab-item { background: #fff; border: 1px solid #e6ebe1; border-radius: 12px; overflow: hidden; }
+.lab-item img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.lab-item .bd { padding: 12px 14px 16px; }
+.lab-item h3 { font-size: 15px; margin: 0 0 4px; color: #24301f; }
+.lab-item .price { color: #b3541e; font-weight: 600; }
+.lab-item .spec { color: #7c8a74; font-size: 12px; }
+.lab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.lab-table th, .lab-table td { padding: 9px 10px; border-bottom: 1px solid #eef1ea; text-align: left; }
+.lab-table th { background: #f7faf5; color: #4a5c43; font-weight: 600; }
+.lab-input, .lab-textarea, .lab-select {
+  width: 100%; padding: 9px 11px; border: 1px solid #cfd9c8; border-radius: 8px;
+  font-size: 14px; font-family: inherit; background: #fff;
+}
+.lab-textarea { min-height: 110px; resize: vertical; }
+.lab-btn {
+  display: inline-block; padding: 9px 20px; border-radius: 8px; border: 0;
+  background: var(--green, #2D5A27); color: #fff; font-size: 14px; cursor: pointer;
+}
+.lab-btn:hover { background: #244a1f; }
+.lab-btn-ghost { background: #fff; color: var(--green,#2D5A27); border: 1px solid #cfd9c8; }
+.lab-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.lab-row > * { flex: 1 1 200px; }
+.lab-note { font-size: 13px; color: #6b7a63; }
+.lab-token {
+  display: inline-block; font-family: ui-monospace, Consolas, monospace;
+  background: #24301f; color: #c8e6b0; padding: 6px 12px; border-radius: 6px; letter-spacing: .5px;
+}
+.lab-msg { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 14px; }
+.lab-msg.ok { background: #eaf5e3; color: #2b5a22; border: 1px solid #cbe3bd; }
+.lab-msg.err { background: #fdecec; color: #8c2b2b; border: 1px solid #f3cfcf; }
+.lab-log { border-left: 3px solid #cfe0c3; padding: 10px 0 10px 16px; margin-bottom: 18px; }
+.lab-log h4 { margin: 0 0 4px; font-size: 15px; color: #24301f; }
+.lab-log .meta { font-size: 12px; color: #87957f; margin-bottom: 8px; }
+.lab-log pre { white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.75; margin: 0; color: #3c4a35; }
+.lab-progress { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 18px; }
+.lab-progress i {
+  width: 28px; height: 28px; border-radius: 7px; background: #eef1ea; color: #93a08b;
+  display: grid; place-items: center; font-size: 12px; font-style: normal;
+}
+.lab-progress i.on { background: var(--green,#2D5A27); color: #fff; }
+.lab-progress i.off { border: 1px dashed #c9b98a; background: #fdfaf0; color: #b59a55; }
+.lab-progress i.on.alt { background: #b08a2e; }
+/* 移动端：学生多半拿手机打 */
+@media (max-width: 640px) {
+  .lab-main { padding: 18px 0 44px; }
+  .lab-h1 { font-size: 21px; margin-top: 12px; }
+  .lab-bar { flex-wrap: wrap; font-size: 12px; padding: 7px 12px; }
+  .lab-table { display: block; width: 100%; overflow-x: auto; white-space: nowrap; }
+  .lab-card { padding: 14px; }
+  .lab-input, .lab-btn { font-size: 15px; }   /* 小于 16px 会被 iOS 放大 */
+  .lab-progress i { width: 24px; height: 24px; font-size: 11px; }
+}

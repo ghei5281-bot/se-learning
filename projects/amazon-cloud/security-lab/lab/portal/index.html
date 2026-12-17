@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>霞拔教学靶场</title>
+<style>
+  :root{--bg:#141c18;--card:#1d2a23;--line:#2f4438;--ink:#e8efe9;--dim:#9bb0a2;--leaf:#8fbf7a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+  h1{font-size:22px;margin:0 0 6px}
+  .sub{color:var(--dim);font-size:13px;margin-bottom:28px}
+  .warn{border-left:3px solid #d98a3a;background:rgba(217,138,58,.10);padding:12px 14px;font-size:13px;color:#f0c99a;margin-bottom:26px;border-radius:2px}
+  a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:12px;color:inherit;text-decoration:none}
+  a.card:hover{border-color:var(--leaf)}
+  .t{font-size:16px;font-weight:600;margin-bottom:4px}
+  .d{color:var(--dim);font-size:13px}
+  .port{float:right;color:var(--leaf);font-size:12px;font-family:ui-monospace,Consolas,monospace}
+  footer{margin-top:30px;color:#5c7266;font-size:12px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>霞拔教学靶场</h1>
+  <div class="sub">基础渗透实验 · 仅供课堂内使用</div>
+
+  <div class="warn">
+    靶场故意留洞，不要在里面存任何真实数据，也不要用真实密码。做完实验请回到本组「重置」后再离开，否则会影响下一位同学。
+  </div>
+
+  <a class="card" href="#"><div class="t">DVWA</div><div class="d">综合靶场：SQL 注入、XSS、命令执行、文件包含、暴力破解、不安全的验证码</div></a>
+  <a class="card" href="#"><div class="t">Pikachu</div><div class="d">中文综合靶场：覆盖 OWASP Top 10 常见项，适合配套讲义逐关做</div></a>
+  <a class="card" href="#"><div class="t">sqli-labs</div><div class="d">SQL 注入专项：65 关，从联合查询到盲注、堆叠、宽字节逐步加难</div></a>
+  <a class="card" href="#"><div class="t">upload-labs</div><div class="d">文件上传专项：前端校验、MIME、黑名单、%00 截断、条件竞争等绕过</div></a>
+
+  <footer>
+    账号由任课教师发放，与本页同一套认证。<br>
+    靶场不对公网开放其他端口；如遇 401，请检查账号或联系任课教师。
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# 教学靶场仿真站 · 编排示例（公开版）
+# 只保留服务结构：门户反向代理 + 一组仿真站容器。
+# 端口、分组数量按自己的环境改，真实部署参数不要提交进仓库。
+
+name: lab-sim
+
+x-web: &web
+  build: ./web
+  image: lab-sim-web:demo
+  restart: unless-stopped
+  networks: [labnet]
+  mem_limit: 160m
+  cpus: 0.4
+  logging:
+    driver: json-file
+    options: { max-size: "5m", max-file: "1" }
+
+services:
+  portal:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    networks: [labnet]
+    ports:
+      - "${PORTAL_PORT:-8080}:80"
+    volumes:
+      - ./portal/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./portal/index.html:/usr/share/nginx/portal/index.html:ro
+    mem_limit: 48m
+
+  # 示例分组，教学环境按组复制多份
+  web01:
+    <<: *web
+    environment:
+      XB_SITE: demo01
+
+networks:
+  labnet:
+    driver: bridge

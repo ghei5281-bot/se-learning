@@ -1,0 +1,78 @@
+# 教学靶场 · 容器编排示例（公开版）
+# 结构：统一入口（认证 + 反向代理）+ 几个开源练习镜像。
+# 密码走 .env，端口按自己的环境改；靶场容器本身不直接发布端口。
+
+name: security-lab
+
+x-common: &common
+  restart: unless-stopped
+  networks:
+    - labnet
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "2"
+
+services:
+  portal:
+    image: nginx:1.27-alpine
+    <<: *common
+    ports:
+      - "${PORTAL_PORT:-8080}:80"
+    volumes:
+      - ./portal/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./portal/index.html:/usr/share/nginx/portal/index.html:ro
+      # Basic Auth 账号文件在部署环境本地生成，不要提交进仓库
+      - ./portal/.htpasswd:/etc/nginx/.htpasswd:ro
+    mem_limit: 64m
+    cpus: 0.25
+    depends_on:
+      - dvwa
+      - pikachu
+      - sqli
+      - upload
+
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    <<: *common
+    environment:
+      DB_SERVER: dvwa-db
+      DEFAULT_SECURITY_LEVEL: ${DVWA_SECURITY_LEVEL:-low}
+    mem_limit: 256m
+    cpus: 0.5
+    depends_on:
+      - dvwa-db
+
+  dvwa-db:
+    image: mariadb:10.6
+    <<: *common
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-CHANGE_ME}
+      MYSQL_DATABASE: dvwa
+      MYSQL_USER: dvwa
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-CHANGE_ME}
+    mem_limit: 224m
+    cpus: 0.3
+
+  pikachu:
+    image: area39/pikachu:latest
+    <<: *common
+    mem_limit: 288m
+    cpus: 0.4
+
+  sqli:
+    image: acgpiano/sqli-labs:latest
+    <<: *common
+    mem_limit: 192m
+    cpus: 0.3
+
+  upload:
+    image: c0ny1/upload-labs:latest
+    <<: *common
+    mem_limit: 192m
+    cpus: 0.3
+
+networks:
+  labnet:
+    driver: bridge
