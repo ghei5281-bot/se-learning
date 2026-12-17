@@ -1,0 +1,12 @@
+/* frontend-optimizations.css — 几个保守的小改进，压在站点样式后面加载。
+   不想要了删掉引用就行，原样式没动过。 */
+img,video,iframe{max-width:100%;}
+img,video{height:auto;}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px;}
+@media (pointer:coarse){
+  a,button,input,select,textarea,[role="button"]{min-height:44px;}
+  button,input,select,textarea{font-size:16px;} /* 字号太小 iOS 会自动放大页面 */
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
+}

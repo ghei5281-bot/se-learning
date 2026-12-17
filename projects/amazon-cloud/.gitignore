@@ -1,0 +1,16 @@
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+*.bak
+_preview/
+_archive/
+flags/
+ops/keys/
+wp-plugin-work/
+.workbuddy/
+**/_cprof*/
+*.log
+.DS_Store
+Thumbs.db

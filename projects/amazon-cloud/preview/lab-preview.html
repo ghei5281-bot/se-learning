@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教学渗透靶场 · 预览</title>
+<link rel="stylesheet" href="../security-lab/lab-sim/portal/showcase-portal.css">
+<style>
+  /* 门户原内嵌样式的精简版 + 站内页片段，预览自包含 */
+  :root{--g:#2D5A27;--l:#8FBF7A;--bg:#12160f;--card:#1b2117;--line:#2c3526;--tx:#dfe7d8;--mut:#8d9a84}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-size:26px;margin:0 0 6px} h1 em{color:var(--l);font-style:normal}
+  .sub{color:var(--mut);font-size:14px;margin-bottom:32px;line-height:1.8}
+  h2{font-size:16px;margin:36px 0 14px;color:var(--l)}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  a.g{display:block;padding:18px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--tx);text-decoration:none}
+  a.g b{display:block;font-size:17px;margin-bottom:4px} a.g span{font-size:12px;color:var(--mut)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:500;font-size:13px}
+  .note{background:#1a2316;border-left:3px solid var(--g);padding:14px 16px;border-radius:6px;font-size:13.5px;line-height:1.9;color:#c6d3bd;margin:18px 0}
+  .warn{border-left-color:#b3541e;background:#241a12;color:#e8cfbd}
+  .preview-note{position:fixed;right:14px;bottom:14px;z-index:50;background:rgba(13,18,12,.92);color:#cfe3c2;
+    border:1px solid rgba(168,214,143,.3);font-size:12px;padding:9px 14px;border-radius:999px}
+  /* 站内页片段（浅色区，套 lab.css + showcase-lab.css 的类名） */
+  .lab-zone{background:#f7f4ec;color:#1a1a17;border-radius:22px;padding:8px 28px 36px;margin-top:64px}
+  .lab-zone .lab-bar{margin:0 -28px;border-radius:22px 22px 0 0}
+  @media(max-width:640px){.lab-zone{padding:8px 16px 28px}.lab-zone .lab-bar{margin:0 -16px}}
+</style>
+<link rel="stylesheet" href="../security-lab/lab-sim/web/html/assets/lab.css">
+<link rel="stylesheet" href="../security-lab/lab-sim/web/html/assets/showcase-lab.css">
+</head>
+<body>
+<div class="preview-note">静态预览 · 链接不会真的跳转</div>
+<div class="wrap">
+  <h1>霞拔农场 · <em>教学渗透靶场</em></h1>
+  <p class="sub">这是一个「仿真农场官网」，不是漏洞练习册。<br>
+  所有漏洞都藏在正常业务功能里：产品搜索、留言板、订单查询、后台上传。<br>
+  没有提示页面，自己对着看，哪里有味道就捅哪里。</p>
+
+  <h2>选择本组入口</h2>
+  <div class="grid">
+    <a class="g" href="#"><b>第 1 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 2 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 3 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 4 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 5 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 6 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 7 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 8 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 9 组</b><span>教学环境入口</span></a>
+    <a class="g" href="#"><b>第 10 组</b><span>教学环境入口</span></a>
+  </div>
+
+  <h2>关卡地图（不给答案，只给方向）</h2>
+  <table>
+    <tr><th>#</th><th>方向</th><th>分值</th></tr>
+    <tr><td>1</td><td>信息收集：站点里有没有不该公开的东西</td><td>5</td></tr>
+    <tr><td>2</td><td>后台入口的密码</td><td>10</td></tr>
+    <tr><td>3</td><td>登录框</td><td>10</td></tr>
+    <tr><td>4</td><td>产品搜索</td><td>15</td></tr>
+    <tr><td>5</td><td>你搜的词又回来了</td><td>5</td></tr>
+    <tr><td>6</td><td>留言板 + 后台审核</td><td>20</td></tr>
+    <tr><td>7</td><td>后台上传</td><td>20</td></tr>
+    <tr><td>8</td><td>后台的小工具</td><td>15</td></tr>
+    <tr><td>9</td><td>资料下载</td><td>10</td></tr>
+    <tr><td>10</td><td>订单号</td><td>10</td></tr>
+    <tr><td>11</td><td>远程抓图</td><td>15</td></tr>
+    <tr><td>12</td><td>开发留下的东西</td><td>10</td></tr>
+  </table>
+
+  <div class="note"><b>玩法</b><br>
+  每通一关会拿到一个 <span class="tk">flag{...}</span> 形式的 flag，回到站点里的「提交 flag」页面提交即计分。
+  同时会解锁一段「开发/运维日志」。12 段集齐，会拼出阿杰留下的那个东西。</div>
+
+  <div class="note warn"><b>规则</b><br>
+  · 只打本组入口，不要去动其他组的站点（大家的容器是独立的，坏了得重置）<br>
+  · 不要删除数据或修改他人环境，重置会影响同组同学<br>
+  · 打不通的时候先想：这个功能后端是怎么写的？再动手</div>
+
+  <div class="lab-zone">
+    <div class="lab-bar"><span>内部验收 · 已通过 <b>3/12</b></span><span><a href="#">验收记录</a> · <a href="#">工作日志</a></span></div>
+    <h2 class="lab-h1">产品列表</h2>
+    <p class="lab-sub">站内页长这样：还是农场官网的样子，搜索、留言、订单都在正常业务里。</p>
+    <div class="lab-progress"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i class="off">12</i></div>
+    <form class="lab-card" onsubmit="return false">
+      <div class="lab-row">
+        <input class="lab-input" type="search" placeholder="搜产品，比如：西冷" aria-label="产品搜索">
+        <button class="lab-btn" type="submit" style="flex:0 0 auto">搜索</button>
+      </div>
+      <p class="lab-note" style="margin:12px 0 0">预览页搜索不会真的提交。</p>
+    </form>
+    <div class="lab-grid">
+      <article class="lab-item"><div style="aspect-ratio:16/10;background:linear-gradient(140deg,#8b5e3c,#5d3d24)"></div>
+        <div class="bd"><h3>西门塔尔牛 · 西冷</h3><div class="spec">冷链 1.5kg 装 · 永泰霞拔</div><div class="price">¥238</div></div></article>
+      <article class="lab-item"><div style="aspect-ratio:16/10;background:linear-gradient(140deg,#3c7234,#1e352f)"></div>
+        <div class="bd"><h3>高山山茶油</h3><div class="spec">低温压榨 · 瓶装</div><div class="price">¥168</div></div></article>
+      <article class="lab-item"><div style="aspect-ratio:16/10;background:linear-gradient(140deg,#a97c50,#6e4a2c)"></div>
+        <div class="bd"><h3>带骨眼肉</h3><div class="spec">厚切 3cm · 单块装</div><div class="price">¥196</div></div></article>
+    </div>
+    <div class="lab-card" style="margin-top:16px">
+      <span class="lab-token">flag{...}</span>
+      <p class="lab-note" style="margin:12px 0 0">提交凭证示意，拿到后去提交页计分。</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
