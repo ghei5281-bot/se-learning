@@ -1,0 +1,11 @@
+/* 导航 hover 桥：覆盖按钮与菜单之间 8px 缺口，鼠标全程不丢 hover（仅桌面宽度生效） */
+@media (min-width: 861px) {
+  .dd-menu::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 0;
+    right: 0;
+    height: 12px;
+  }
+}

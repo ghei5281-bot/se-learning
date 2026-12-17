@@ -1,0 +1,108 @@
+/* showcase.css — 首页展示层，压在 site.css 后面加载。
+   只做视觉增强，不动结构和业务逻辑；不想用了，把 enqueue 那行删掉就行。 */
+
+:root{
+  --sc-ink:#14231b;
+  --sc-paper:#f7f4ec;
+  --sc-brass:#a97c50;
+  --sc-radius:18px;
+  --sc-shadow:0 1px 2px rgba(20,35,27,.05),0 12px 32px -12px rgba(20,35,27,.16);
+  --sc-shadow-lg:0 2px 4px rgba(20,35,27,.06),0 28px 56px -20px rgba(20,35,27,.28);
+  --sc-ease:cubic-bezier(.22,.61,.21,1);
+}
+
+body{background:var(--sc-paper)}
+::selection{background:rgba(143,191,122,.45)}
+
+/* 导航：毛玻璃再透一点，滚动后加一层细影 */
+.navwrap{background:rgba(247,244,236,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+header.solid .navwrap{background:rgba(247,244,236,.9);box-shadow:0 1px 0 rgba(20,35,27,.07),0 12px 32px -20px rgba(20,35,27,.35)}
+.nav-links>a,.dd>button{border-radius:999px}
+.nav-links>a:hover,.dd>button:hover{background:rgba(45,90,39,.07)}
+.nav-tel,.cart-btn,.burger{border-radius:999px;min-height:44px}
+.cart-btn,.burger{width:44px}
+.dd-menu{border-radius:14px;box-shadow:var(--sc-shadow-lg);padding:10px}
+.dd-menu a{border-radius:9px}
+.dd-menu a:hover{padding-left:18px}
+
+/* Hero：标题再大一号，字距收紧，底部留白拉开 */
+.hero{min-height:94vh;min-height:94dvh}
+.hero-in{padding-top:150px}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.9rem);line-height:1.08;letter-spacing:-.01em;font-weight:500}
+.hero p{font-size:clamp(15px,1.5vw,17px);line-height:1.85;color:rgba(250,248,245,.82)}
+.hero .eyebrow{color:var(--leaf)}
+.dual{border-radius:var(--sc-radius);padding:30px 32px 28px;box-shadow:var(--sc-shadow)}
+.dual:hover{transform:translateY(-5px);box-shadow:var(--sc-shadow-lg)}
+.dual .go{gap:10px}
+.hero-strip span{letter-spacing:.2em}
+
+/* 区块标题：eyebrow 带一条短线，标题字阶拉开 */
+.sec-h{margin-bottom:60px}
+.sec-h .eyebrow{color:var(--sc-brass);display:flex;align-items:center;gap:12px}
+.sec-h .eyebrow::before{content:"";width:28px;height:1px;background:var(--sc-brass)}
+.sec-h h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.18;letter-spacing:-.01em;font-weight:560}
+.sec-h p{font-size:16px;line-height:1.9;max-width:38em}
+
+/* 信任条与数字 */
+.trust{box-shadow:0 1px 0 rgba(20,35,27,.05)}
+.b-num b{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;color:var(--sc-ink)}
+.b-num span{letter-spacing:.16em;text-transform:uppercase}
+
+/* 卡片：圆角、柔影、hover 浮起，图片定比例防抖 */
+.pc,.j-card,.cert-card,.duo-card,.rel-card,.sc{border-radius:var(--sc-radius);box-shadow:var(--sc-shadow);border-color:rgba(20,35,27,.07)}
+.pc:hover,.j-card:hover,.cert-card:hover,.duo-card:hover,.rel-card:hover{transform:translateY(-6px);box-shadow:var(--sc-shadow-lg)}
+.pc-img,.j-img,.rel-img{aspect-ratio:4/3;overflow:hidden}
+.pc-img img,.j-img img,.rel-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--sc-ease)}
+.pc:hover .pc-img img,.j-card:hover .j-img img{transform:scale(1.05)}
+.pc-tag,.p-tag{border-radius:999px}
+.sc{padding:32px 30px}
+
+/* 按钮：胶囊形，按下有反馈 */
+.btn,.btn-lg,.add-btn,.pd-add,.ve-btn,.f-btn{border-radius:999px;min-height:48px;transition:transform .25s var(--sc-ease),background .25s,box-shadow .25s}
+.btn:hover,.btn-lg:hover,.add-btn:hover{box-shadow:0 14px 28px -14px rgba(45,90,39,.65);transform:translateY(-1px)}
+.btn:active,.add-btn:active{transform:translateY(0) scale(.985)}
+.btn-line{background:transparent}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+
+/* 表单：圆角与聚焦环，不碰插件的提交逻辑 */
+.fld input,.fld textarea,.fld select,.contact input,.contact textarea{
+  border-radius:12px;min-height:48px;transition:border-color .25s,box-shadow .25s}
+.fld input:focus,.fld textarea:focus,.contact input:focus,.contact textarea:focus{
+  border-color:var(--green);box-shadow:0 0 0 4px rgba(45,90,39,.13);outline:0}
+
+/* 页脚：深色再沉一点，列标题小字距 */
+footer{background:linear-gradient(180deg,var(--deep) 0%,var(--deep-2) 100%);padding-top:84px}
+.f-col h4{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:rgba(250,248,245,.55)}
+.f-col a{min-height:32px;display:flex;align-items:center;transition:color .25s,transform .25s}
+.f-col a:hover{color:var(--leaf);transform:translateX(3px)}
+.f-tel{letter-spacing:.02em}
+
+/* 滚动渐入：JS 给元素加 .sc-reveal，进入视口后加 .sc-in。
+   没跑 JS 时元素照常显示，不会白屏。 */
+.sc-reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--sc-ease),transform .9s var(--sc-ease)}
+.sc-reveal.sc-in{opacity:1;transform:none}
+.sc-reveal[data-sc-delay="1"]{transition-delay:.08s}
+.sc-reveal[data-sc-delay="2"]{transition-delay:.16s}
+.sc-reveal[data-sc-delay="3"]{transition-delay:.24s}
+
+/* 移动端 */
+@media (max-width:860px){
+  .hero{min-height:88dvh}
+  .hero-in{padding-top:118px}
+  .hero-dual{grid-template-columns:1fr}
+  .sec-h{margin-bottom:40px}
+  .nav-links>a,.dd>button{min-height:48px}
+  .f-top{gap:28px}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 40px)}
+  .dual{padding:24px 22px}
+  .btn,.btn-lg{width:100%}
+  .b-nums{grid-template-columns:1fr 1fr}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .sc-reveal{opacity:1;transform:none;transition:none}
+  .pc,.j-card,.dual,.btn{transition:none}
+  .pc:hover,.j-card:hover,.dual:hover{transform:none}
+}

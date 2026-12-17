@@ -1,0 +1,56 @@
+/* 留言展示与表单辅助样式 */
+.xb-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+.talk-empty {
+  grid-column: 1 / -1;
+  padding: 34px 26px;
+  border: 1px dashed var(--line);
+  background: #FCFBF8;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  border-radius: 2px;
+}
+.talk-reply {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--milk);
+  border-left: 2px solid var(--green);
+  font-size: 13px;
+}
+.talk-reply b {
+  display: block;
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--green);
+  margin-bottom: 5px;
+}
+.talk-reply p {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.75;
+}
+.talk-pics {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.talk-pics img {
+  width: 86px;
+  height: 86px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  display: block;
+}
+form[data-xbform] button[type="submit"][disabled] {
+  opacity: .6;
+  cursor: wait;
+}
